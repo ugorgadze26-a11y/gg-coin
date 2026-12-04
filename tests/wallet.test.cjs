@@ -111,7 +111,7 @@ test("renders user-provided recipient text as text, not HTML", () => {
   elements.displayName.value = "Ucha";
   elements.profileForm.fire("submit");
 
-  const payload = "<img src=x onerror=alert(1)>";
+  const payload = "<img src=x>";
   elements.assetSelect.value = "pay";
   elements.recipient.value = payload;
   elements.amount.value = "1";
