@@ -21,5 +21,10 @@ jobs:
           node --check i18n.js
           node --check tests/wallet.test.cjs
           node --check tests/i18n.test.cjs
-      - name: Run demo wallet and language tests
+          node --check tests/browser.test.cjs
+      - name: Install Playwright
+        run: npm install --no-save playwright@1.56.1
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run wallet, language and browser tests
         run: node --test tests/*.test.cjs
