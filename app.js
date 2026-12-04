@@ -13,10 +13,10 @@ function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v
 function render(){
  const active=!!state.name;
  $("authPanel").hidden=active;$("walletPanel").hidden=!active;
+ $("authMessage").textContent=authMessageKey?t(authMessageKey):"";
  if(!active)return;
  $("profileGreeting").textContent=t("demoProfile",{name:state.name});
  $("resetDemo").textContent=t("resetDemo");
- $("authMessage").textContent=authMessageKey?t(authMessageKey):"";
  $("transferMessage").textContent=transferMessageKey?t(transferMessageKey):"";
  $("mainBalance").textContent=state.main.toFixed(2).replace(/\.00$/,"");
  $("payBalance").textContent=state.pay.toFixed(2).replace(/\.00$/,"");
