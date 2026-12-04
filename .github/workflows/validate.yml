@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  syntax:
+  test:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -19,3 +19,7 @@ jobs:
         run: |
           node --check app.js
           node --check i18n.js
+          node --check tests/wallet.test.cjs
+          node --check tests/i18n.test.cjs
+      - name: Run demo wallet and language tests
+        run: node --test tests/*.test.cjs
