@@ -1,33 +1,33 @@
 # GG Coin
 
-GG Coin is an early-stage concept for a public Proof-of-Stake blockchain and digital payment ecosystem.
+GG Coin is an early-stage concept for a public Proof-of-Stake blockchain and digital payments ecosystem.
 
-## Planned ecosystem
+## What is in this repository
 
-- **GG Main** — proposed native network asset for fees and staking.
-- **GG Pay** — proposed separate payment token.
-- **GG Wallet** — planned wallet experience.
-- **GG Explorer** — planned public network explorer.
+- Responsive concept website and project overview.
+- Interactive **local-only demo profile** (display name only).
+- Fictional GG Main and GG Pay sample balances.
+- Local transfer simulation and activity history.
+- GitHub Actions workflow for GitHub Pages deployment.
 
-## Current status
+## Important status and limitations
 
-This repository contains a static concept website only. It does not contain a live blockchain, token contracts, wallet key management, exchange, or payment processing. Wallet figures are illustrative and all transaction controls are inactive.
+This is a front-end prototype, **not a live blockchain, exchange, payment service or investment product**. No real tokens or funds exist in this demo. The profile is not secure account authentication. Demo balances and activity are stored in the current browser only and can be cleared by the user. Transfers do not reach another person or move value.
+
+Do not enter passwords, private keys, recovery phrases, bank details or personal financial information. No wallet connection or real-money functionality is implemented.
 
 ## Proposed technical direction
 
-- Cosmos SDK for the application blockchain.
-- CometBFT for consensus.
+- Cosmos SDK application chain.
+- CometBFT consensus engine.
 - Proof of Stake validator model.
-- A testnet-first development process.
+- Testnet-first development, followed by independent security and legal review.
 
-## Development principles
+## Deploy with GitHub Pages
 
-1. Specify token economics and governance before implementation.
-2. Build and test on a non-production testnet.
-3. Keep private keys under user control and never collect seed phrases.
-4. Obtain independent security and legal reviews before any real-money launch.
-5. Do not advertise a token as available or promise returns before it exists and required approvals are in place.
+1. Open the repository **Settings → Pages**.
+2. Under **Build and deployment → Source**, choose **GitHub Actions**.
+3. The workflow at `.github/workflows/deploy.yml` deploys the static site after a push to `main`.
+4. Check the **Actions** tab for a successful deployment. GitHub will show the published URL in Settings → Pages.
 
-## Local preview
-
-Open `index.html` in a browser. No build step is required.
+The first deployment may take a few minutes.
