@@ -25,11 +25,16 @@ Do not enter passwords, private keys, recovery phrases, bank details or personal
 - Proof of Stake validator model.
 - Testnet-first development, followed by independent security and legal review.
 
-## Deploy with GitHub Pages
+## Public deployment
 
-1. Open the repository **Settings → Pages**.
-2. Under **Build and deployment → Source**, choose **GitHub Actions**.
-3. The workflow at `.github/workflows/deploy.yml` deploys the static site after a push to `main`.
-4. Check the **Actions** tab for a successful deployment. GitHub will show the published URL in Settings → Pages.
+The repository is currently private. Publishing with GitHub Pages can make the concept website publicly accessible, so deployment is intentionally disabled until the project owner approves a public release.
 
-The first deployment may take a few minutes.
+To enable a public static-site deployment:
+
+1. Confirm that the website content is approved for public access.
+2. In repository **Settings → Pages**, choose **GitHub Actions** as the build and deployment source.
+3. In **Settings → Secrets and variables → Actions → Variables**, create the repository variable `ENABLE_GITHUB_PAGES` with the value `true`.
+4. Push to `main` or manually run the deployment workflow.
+5. Check the **Actions** tab and **Settings → Pages** for the deployment result and URL.
+
+The published site remains a concept preview. It does not provide a live blockchain, token, wallet custody or payment service.
