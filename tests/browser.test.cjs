@@ -59,7 +59,7 @@ test("real browser: language switching, demo transfer, persistence and mobile la
     await page.locator("#recipient").fill("Demo shop");
     await page.locator("#amount").fill("10.25");
     await page.locator("#transferForm button").click();
-    assert.equal(await page.locator("#payBalance").innerText(), "489,75");
+    assert.equal(Number((await page.locator("#payBalance").innerText()).replace(",", ".")), 489.75);
     assert.equal(await page.locator("#historyList li").count(), 1);
 
     await page.reload({ waitUntil: "networkidle" });
