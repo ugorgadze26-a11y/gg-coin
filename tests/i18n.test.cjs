@@ -70,5 +70,5 @@ test("loads and switches between English, Georgian and Russian", () => {
   assert.equal(page.document.documentElement.lang, "ru");
   assert.match(page.bySelector.get(".hero h1").innerHTML, /Цифровая ценность/);
   assert.equal(page.window.GG_I18N.t("demoProfile", { name: "Ucha" }), "Демо-профиль: Ucha");
-  assert.equal(page.events.length, 2);
+  assert.equal(page.events.length, 3);
 });
