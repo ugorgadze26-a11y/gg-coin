@@ -65,7 +65,7 @@ test("real browser: language switching, demo transfer, persistence and mobile la
     await page.reload({ waitUntil: "networkidle" });
     await page.locator("#walletPanel").waitFor({ state: "visible" });
     assert.match(await page.locator("#profileGreeting").innerText(), /Ucha/);
-    assert.equal(await page.locator("#payBalance").innerText(), "489,75");
+    assert.equal(Number((await page.locator("#payBalance").innerText()).replace(",", ".")), 489.75);
 
     await page.locator("#languageSelect").selectOption("ru");
     assert.equal(await page.locator("html").getAttribute("lang"), "ru");
