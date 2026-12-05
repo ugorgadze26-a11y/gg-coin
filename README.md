@@ -27,14 +27,8 @@ Do not enter passwords, private keys, recovery phrases, bank details or personal
 
 ## Public deployment
 
-The repository is currently private. Publishing with GitHub Pages can make the concept website publicly accessible, so deployment is intentionally disabled until the project owner approves a public release.
+The project owner has enabled GitHub Pages from the `main` branch and repository root. The public website is a concept preview only. Do not publish secrets, credentials, private keys, recovery phrases or personal financial information in this repository.
 
-To enable a public static-site deployment:
+The repository also contains an optional GitHub Actions Pages workflow. It is gated by the repository variable `ENABLE_GITHUB_PAGES=true`; do not switch the Pages publishing source to GitHub Actions unless that variable and workflow permissions have been reviewed.
 
-1. Confirm that the website content is approved for public access.
-2. In repository **Settings → Pages**, choose **GitHub Actions** as the build and deployment source.
-3. In **Settings → Secrets and variables → Actions → Variables**, create the repository variable `ENABLE_GITHUB_PAGES` with the value `true`.
-4. Push to `main` or manually run the deployment workflow.
-5. Check the **Actions** tab and **Settings → Pages** for the deployment result and URL.
-
-The published site remains a concept preview. It does not provide a live blockchain, token, wallet custody or payment service.
+The published site does not provide a live blockchain, token, wallet custody or payment service.
