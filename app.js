@@ -11,6 +11,7 @@
   let state = initialState();
   let authMessageKey = "";
   let transferMessageKey = "";
+  let internalTransferMessageKey = "";
 
   const fallbackMessages = {
     demoProfile: "Demo profile: {name}",
@@ -21,7 +22,9 @@
     insufficientBalance: "Not enough demo balance for this transfer.",
     transferSaved: "Demo transfer recorded locally. No funds moved.",
     emptyHistory: "No demo transfers yet.",
-    confirmReset: "Reset this local demo profile and its sample history?"
+    confirmReset: "Reset this local demo profile and its sample history?",
+    invalidDirection: "Choose two different assets.",
+    balanceLimit: "The destination demo balance would exceed the allowed limit."
   };
 
   const t = (key, vars = {}) => {
@@ -39,22 +42,22 @@
     const main = validBalance(value.main) ? value.main : 750;
     const pay = validBalance(value.pay) ? value.pay : 500;
     const history = Array.isArray(value.history)
-      ? value.history.slice(-MAX_HISTORY).filter((item) =>
-          item &&
-          typeof item === "object" &&
-          (item.asset === "GG Main" || item.asset === "GG Pay") &&
-          typeof item.to === "string" &&
-          item.to.trim().length > 0 &&
-          item.to.length <= 24 &&
-          Number.isFinite(item.amount) &&
-          item.amount > 0 &&
-          item.amount <= MAX_BALANCE
-        ).map((item) => ({
-          asset: item.asset,
-          to: item.to.trim(),
-          amount: Math.round(item.amount * 100) / 100,
-          at: typeof item.at === "string" ? item.at : ""
-        }))
+      ? value.history.slice(-MAX_HISTORY).flatMap((item) => {
+          if (!item || typeof item !== "object" ||
+              !Number.isFinite(item.amount) || item.amount <= 0 || item.amount > MAX_BALANCE) return [];
+          const amount = Math.round(item.amount * 100) / 100;
+          const at = typeof item.at === "string" ? item.at : "";
+          if (item.kind === "internal" &&
+              ["main", "pay"].includes(item.from) &&
+              ["main", "pay"].includes(item.to) && item.from !== item.to) {
+            return [{ kind: "internal", from: item.from, to: item.to, amount, at }];
+          }
+          if ((item.asset === "GG Main" || item.asset === "GG Pay") &&
+              typeof item.to === "string" && item.to.trim().length > 0 && item.to.length <= 24) {
+            return [{ kind: "external", asset: item.asset, to: item.to.trim(), amount, at }];
+          }
+          return [];
+        })
       : [];
 
     return { name, main, pay, history };
@@ -94,6 +97,7 @@
     $("profileGreeting").textContent = t("demoProfile", { name: state.name });
     $("resetDemo").textContent = t("resetDemo");
     $("transferMessage").textContent = transferMessageKey ? t(transferMessageKey) : "";
+    $("internalTransferMessage").textContent = internalTransferMessageKey ? t(internalTransferMessageKey) : "";
     $("mainBalance").textContent = formatAmount(state.main);
     $("payBalance").textContent = formatAmount(state.pay);
     $("totalBalance").textContent = formatAmount(state.main + state.pay);
@@ -113,8 +117,14 @@
       const item = document.createElement("li");
       const description = document.createElement("span");
       const amount = document.createElement("b");
-      description.textContent = entry.asset + " → " + entry.to;
-      amount.textContent = "−" + formatAmount(entry.amount);
+      if (entry.kind === "internal") {
+        const names = { main: "GG Main", pay: "GG Pay" };
+        description.textContent = names[entry.from] + " → " + names[entry.to];
+        amount.textContent = "+" + formatAmount(entry.amount);
+      } else {
+        description.textContent = entry.asset + " → " + entry.to;
+        amount.textContent = "−" + formatAmount(entry.amount);
+      }
       item.append(description, amount);
       list.append(item);
     });
@@ -149,7 +159,8 @@
 
     const asset = $("assetSelect").value;
     const recipient = $("recipient").value.trim();
-    const rawAmount = Number($("amount").value);
+    const rawValue = $("amount").value.trim();
+    const rawAmount = Number(rawValue);
     const amount = Math.round(rawAmount * 100) / 100;
 
     transferMessageKey = "";
@@ -160,7 +171,7 @@
       return;
     }
 
-    if (!Number.isFinite(rawAmount) || rawAmount <= 0 || amount <= 0) {
+    if (!/^\\d+(?:\\.\\d{1,2})?$/.test(rawValue) || !Number.isFinite(rawAmount) || rawAmount <= 0 || amount <= 0) {
       transferMessageKey = "invalidAmount";
       render();
       return;
@@ -180,6 +191,7 @@
 
     state[asset] = Math.round((state[asset] - amount) * 100) / 100;
     state.history.push({
+      kind: "external",
       asset: asset === "pay" ? "GG Pay" : "GG Main",
       to: recipient,
       amount,
@@ -192,11 +204,51 @@
     $("transferForm").reset();
   });
 
+  $("internalTransferForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const from = $("moveFrom").value;
+    const to = $("moveTo").value;
+    const rawValue = $("moveAmount").value.trim();
+    const amount = Number(rawValue);
+    internalTransferMessageKey = "";
+
+    if (!["main", "pay"].includes(from) || !["main", "pay"].includes(to) || from === to) {
+      internalTransferMessageKey = "invalidDirection";
+      render();
+      return;
+    }
+    if (!/^\\d+(?:\\.\\d{1,2})?$/.test(rawValue) || !Number.isFinite(amount) || amount <= 0) {
+      internalTransferMessageKey = "invalidAmount";
+      render();
+      return;
+    }
+    if (amount > state[from]) {
+      internalTransferMessageKey = "insufficientBalance";
+      render();
+      return;
+    }
+    if (state[to] + amount > MAX_BALANCE) {
+      internalTransferMessageKey = "balanceLimit";
+      render();
+      return;
+    }
+
+    state[from] = Math.round((state[from] - amount) * 100) / 100;
+    state[to] = Math.round((state[to] + amount) * 100) / 100;
+    state.history.push({ kind: "internal", from, to, amount, at: new Date().toISOString() });
+    state.history = state.history.slice(-MAX_HISTORY);
+    save();
+    internalTransferMessageKey = "transferSaved";
+    render();
+    $("internalTransferForm").reset();
+  });
+
   $("resetDemo").addEventListener("click", () => {
     if (!window.confirm(t("confirmReset"))) return;
     state = initialState();
     authMessageKey = "";
     transferMessageKey = "";
+    internalTransferMessageKey = "";
     try {
       localStorage.removeItem(STORAGE_KEY);
     } catch (error) {
@@ -204,6 +256,7 @@
     }
     $("profileForm").reset();
     $("transferForm").reset();
+    $("internalTransferForm").reset();
     render();
   });
 
