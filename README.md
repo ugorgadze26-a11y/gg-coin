@@ -13,6 +13,7 @@ GG Coin is an early-stage concept for a digital utility ecosystem.
   - [Owner decisions](docs/owner-decisions.md)
   - [Norway-first compliance workstream](docs/norway-compliance-workstream.md)
   - [Existing-chain testnet implementation backlog](docs/existing-chain-testnet-backlog.md)
+  - [EVM L2 network selection scorecard](docs/network-selection-scorecard.md)
   - [Testnet readiness plan](docs/testnet-readiness-plan.md)
   - [Security/release checklist](docs/security-checklist.md)
 
