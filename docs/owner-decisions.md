@@ -1,58 +1,58 @@
-# GG Coin — Owner Decisions Required
+# GG Coin — Owner Decisions
 
-**Purpose:** collect the few decisions that cannot safely be inferred by developers. No live token, mainnet, sale, custody or real-money feature may be enabled until these decisions are documented and independently reviewed.
+The project owner has confirmed the following direction on 5 December 2026.
 
-## 1. Network model
+## Confirmed
 
-- [ ] Own Cosmos SDK application chain.
-- [ ] Build on an existing public chain instead.
-- [ ] Keep the project as a non-blockchain payment/product concept.
+- [x] Start on an existing public blockchain rather than creating a new L1.
+- [x] GG Pay is intended as a utility asset, not a stablecoin by default.
+- [x] Norway is the first intended target market.
 
-**Current working direction:** Cosmos SDK + CometBFT is only a proposal, not a final decision.
+## Recommended technical candidate — not yet finally selected
 
-## 2. GG Main
+- [ ] Arbitrum One as the initial production-network candidate.
+- [ ] Arbitrum Sepolia as the testnet candidate.
+- [ ] Complete comparison against Base and at least one other EVM L2 before final network selection.
 
-- [ ] Primary purpose: network fees and staking.
-- [ ] Other purpose (describe): ____________________
+The existing-chain decision is approved; the specific chain choice remains subject to the technical scorecard. No chain deployment has been authorized.
 
-Still undecided: maximum supply, initial supply, denomination, decimal precision, issuance schedule, staking rewards, validator bond, slashing, allocations, vesting and governance.
+## GG Pay product definition — still required
 
-## 3. GG Pay
+A utility token under MiCA is narrowly tied to access to a good or service supplied by its issuer. The project must define that actual service and explain why a token is necessary instead of ordinary account entitlements. The label "utility" alone does not establish legal classification.
 
-- [ ] Utility/payment token with a floating market value.
-- [ ] Fixed-supply token.
-- [ ] Fully backed/redeemable asset (requires a legally and operationally verified reserve and redemption model).
-- [ ] Do not issue GG Pay; retain it as a product label only.
+Still undecided:
+- Issuer and operating legal entity.
+- Exact goods/services that GG Pay unlocks.
+- Whether token transferability is needed.
+- Supply, allocation, decimals and issuance controls.
+- Whether a token is needed at all after product and legal review.
+- White-paper, notification and other issuer obligations in Norway.
 
-Still undecided: issuer, supply, backing (if any), redemption rights (if any), reserve custodian (if any), fees, transfer restrictions and legal classification. The current demo does not imply that GG Pay is backed, stable or redeemable.
+No stable-value, fiat peg, reserve, redemption, yield or profit promise is approved.
 
-## 4. Intended launch locations
+## GG Main — deferred
 
-List the countries where the service is intended to be offered, and whether access should be restricted elsewhere.
+GG Main is not required for the first existing-chain proof of concept. Its purpose, supply and staking role remain undecided. Do not implement a second token or promise native gas/staking utility at this stage.
 
-This is required before legal and regulatory review. A public website being reachable worldwide is not authorization to offer financial services worldwide.
+## Norway-first launch conditions
 
-## 5. Governance and control
+Before any public token offer or regulated crypto service:
+- Obtain a written Norwegian legal classification and activity assessment.
+- Determine whether a MiCA white paper/notification, CASP authorization or another permission is required.
+- Approve the legal entity, governance, AML/CFT, sanctions, privacy and consumer-protection controls.
+- Complete independent technical and security review.
 
-- [ ] Who can propose and approve protocol upgrades?
-- [ ] Who controls any project treasury?
-- [ ] Is there a legal entity responsible for the project?
-- [ ] Who is the incident-response contact?
+Official regulator information: https://www.finanstilsynet.no/tema/kryptoeiendeler-mica/
 
-Do not put personal identity documents, private credentials, seed phrases or bank information in this repository.
+## Launch gates
 
-## 6. Launch gates
-
-The following must remain blocked until explicitly approved:
-
-- Mainnet launch and real-value token issuance.
+Keep the following disabled until separately approved:
+- Mainnet deployment and real-value token issuance.
 - Public token sale, exchange listing or price claims.
-- Real deposits, withdrawals, redemption or payment processing.
+- Deposits, withdrawals, redemption or payment processing.
 - Custody or server-side storage of user signing keys.
-- Public validator recruitment with economic rewards.
+- Exchange, brokerage, execution or transfer services on behalf of clients.
 
-Approval requires a written project-owner decision plus independent technical/security and jurisdiction-specific legal review.
+## Safe current scope
 
-## Current safe default
-
-Continue improving the public concept site, documentation and local-only demo. If the owner has not made a decision, keep the relevant feature disabled and do not invent tokenomics or legal claims.
+Continue the static concept website, local-only demo, technical documentation and testnet planning. Testnet work may use valueless assets only. No live chain or real-money service is currently authorized.
