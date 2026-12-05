@@ -27,7 +27,8 @@ test("external and internal demo amounts reject more than two decimals", () => {
   assert.equal(patterns.length, 2, "both transfer forms must use the same strict decimal validation");
   const amountPattern = new RegExp(patterns[0][1]);
   for (const value of ["1", "0.01", "1250", "9.99"]) assert.equal(amountPattern.test(value), true, value);
-  for (const value of ["", "0", "-1", "1.234", "1e2", "abc"]) assert.equal(amountPattern.test(value), false, value);
+  for (const value of ["", "-1", "1.234", "1e2", "abc"]) assert.equal(amountPattern.test(value), false, value);
+  assert.match(app, /amount <= 0/);
 });
 
 test("the demo remains explicitly local and non-monetary", () => {
