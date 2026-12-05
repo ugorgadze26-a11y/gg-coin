@@ -1,16 +1,27 @@
 # GG Coin
 
-GG Coin is an early-stage concept for a public Proof-of-Stake blockchain and digital payments ecosystem.
+GG Coin is an early-stage concept for a digital utility ecosystem.
 
 ## What is in this repository
 
 - Responsive concept website and project overview.
-- Interactive **local-only demo profile** (display name only).
-- Fictional GG Main and GG Pay sample balances.
+- Interactive local-only demo profile and fictional GG Main / GG Pay balances.
 - Local transfer simulation and activity history.
-- GitHub Actions workflow for GitHub Pages deployment.
-- Automated Node.js regression tests for wallet demo behavior and language switching.
-- Planning documents: [technical architecture](docs/architecture.md), [owner decisions](docs/owner-decisions.md), [testnet readiness plan](docs/testnet-readiness-plan.md) and [security/release checklist](docs/security-checklist.md).
+- Automated Node.js and browser regression tests.
+- Planning documents:
+  - [Technical architecture](docs/architecture.md)
+  - [Owner decisions](docs/owner-decisions.md)
+  - [Norway-first compliance workstream](docs/norway-compliance-workstream.md)
+  - [Existing-chain testnet implementation backlog](docs/existing-chain-testnet-backlog.md)
+  - [Testnet readiness plan](docs/testnet-readiness-plan.md)
+  - [Security/release checklist](docs/security-checklist.md)
+
+## Confirmed project direction
+
+- Start on an existing public blockchain, not a new Layer 1.
+- GG Pay is intended as a utility asset; its actual service and legal classification still need to be defined.
+- Norway is the first target market.
+- Arbitrum One / Arbitrum Sepolia are candidate networks for evaluation, not a final selection or deployment decision.
 
 ## Important status and limitations
 
@@ -18,17 +29,14 @@ This is a front-end prototype, **not a live blockchain, exchange, payment servic
 
 Do not enter passwords, private keys, recovery phrases, bank details or personal financial information. No wallet connection or real-money functionality is implemented.
 
-## Proposed technical direction
+## Norway-first legal boundary
 
-- Cosmos SDK application chain.
-- CometBFT consensus engine.
-- Proof of Stake validator model.
-- Testnet-first development, followed by independent security and legal review.
+Norway's Crypto Assets Act implementing MiCA applies from 1 July 2025. Before a public offer, admission to trading or crypto-asset service, the project needs a written legal assessment of token classification, issuer duties and whether any CASP or other authorization is required. A token's label does not determine its legal classification.
+
+Official information: https://www.finanstilsynet.no/tema/kryptoeiendeler-mica/
 
 ## Public deployment
 
 The project owner has enabled GitHub Pages from the `main` branch and repository root. The public website is a concept preview only. Do not publish secrets, credentials, private keys, recovery phrases or personal financial information in this repository.
-
-The repository also contains an optional GitHub Actions Pages workflow. It is gated by the repository variable `ENABLE_GITHUB_PAGES=true`; do not switch the Pages publishing source to GitHub Actions unless that variable and workflow permissions have been reviewed.
 
 The published site does not provide a live blockchain, token, wallet custody or payment service.
