@@ -5,3 +5,5 @@
 
 /* Internal demo-asset transfer form */
 #internalTransferForm{border-top:1px solid var(--line);margin-top:20px;padding-top:4px}
+
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
