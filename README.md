@@ -14,13 +14,14 @@ GG Coin is an early-stage concept for a digital utility ecosystem.
   - [Norway-first compliance workstream](docs/norway-compliance-workstream.md)
   - [Existing-chain testnet implementation backlog](docs/existing-chain-testnet-backlog.md)
   - [EVM L2 network selection scorecard](docs/network-selection-scorecard.md)
+  - [Product definition and token-necessity gate](docs/product-definition-gate.md)
   - [Testnet readiness plan](docs/testnet-readiness-plan.md)
   - [Security/release checklist](docs/security-checklist.md)
 
 ## Confirmed project direction
 
 - Start on an existing public blockchain, not a new Layer 1.
-- GG Pay is intended as a utility asset; its actual service and legal classification still need to be defined.
+- GG Pay is an unapproved utility-token concept; its actual service and legal classification still need to be defined. The recommended next step is to validate a real service with ordinary account entitlements before deciding whether a token is needed.
 - Norway is the first target market.
 - Arbitrum One / Arbitrum Sepolia are candidate networks for evaluation, not a final selection or deployment decision.
 
