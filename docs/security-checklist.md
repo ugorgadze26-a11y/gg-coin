@@ -4,16 +4,16 @@ This checklist applies to the concept website and any future testnet or producti
 
 ## Current concept website
 
-- [ ] Verify English, Georgian and Russian content in a real browser.
+- [x] Verify English, Georgian and Russian language switching in Chromium browser tests.
 - [x] Keep the wallet demonstration local-only and clearly labelled.
 - [x] Render user-entered recipient labels as text, not HTML.
 - [x] Validate demo amounts and available demo balance.
 - [x] Limit the amount of locally retained demo history.
 - [x] Add automated JavaScript and regression tests.
-- [ ] Test keyboard navigation, visible focus, screen-reader labels and contrast.
-- [ ] Test current Chrome, Firefox, Safari and mobile browsers.
-- [ ] Add a restrictive Content Security Policy and other suitable security headers when hosting configuration supports them.
-- [ ] Confirm the GitHub Pages deployment configuration and published URL before announcing the site.
+- [x] Add visible keyboard focus styling.\n- [ ] Complete keyboard-only, screen-reader and contrast review.
+- [x] Test Chromium desktop and a 390px mobile viewport in automated browser checks.\n- [ ] Test current Firefox and Safari, including iOS Safari.
+- [x] Add a restrictive Content Security Policy meta policy to the static site.\n- [ ] Configure and verify additional HTTP security headers if the hosting platform supports them.
+- [x] Confirm the GitHub Pages branch/root publishing configuration and published URL.\n- [ ] Keep the optional Actions deployment workflow disabled unless deliberately configured.
 
 ## Before testnet
 
