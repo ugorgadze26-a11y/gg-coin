@@ -10,7 +10,7 @@ GG Coin is an early-stage concept for a public Proof-of-Stake blockchain and dig
 - Local transfer simulation and activity history.
 - GitHub Actions workflow for GitHub Pages deployment.
 - Automated Node.js regression tests for wallet demo behavior and language switching.
-- Planning documents: [technical architecture](docs/architecture.md) and [security/release checklist](docs/security-checklist.md).
+- Planning documents: [technical architecture](docs/architecture.md), [owner decisions](docs/owner-decisions.md), [testnet readiness plan](docs/testnet-readiness-plan.md) and [security/release checklist](docs/security-checklist.md).
 
 ## Important status and limitations
 
