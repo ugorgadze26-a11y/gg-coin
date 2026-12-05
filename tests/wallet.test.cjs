@@ -28,10 +28,13 @@ function createWallet() {
     "year", "profileForm", "displayName", "authPanel", "walletPanel",
     "authMessage", "profileGreeting", "resetDemo", "transferMessage",
     "mainBalance", "payBalance", "totalBalance", "historyList",
-    "transferForm", "assetSelect", "recipient", "amount", "clearHistory"
+    "transferForm", "assetSelect", "recipient", "amount", "internalTransferForm",
+    "moveFrom", "moveTo", "moveAmount", "internalTransferMessage", "clearHistory"
   ];
   const elements = Object.fromEntries(ids.map((id) => [id, element()]));
   elements.assetSelect.value = "pay";
+  elements.moveFrom.value = "main";
+  elements.moveTo.value = "pay";
   const store = new Map();
   const documentListeners = {};
   const document = {
@@ -59,7 +62,9 @@ function createWallet() {
         insufficientBalance: "Not enough demo balance for this transfer.",
         invalidAmount: "Invalid amount.",
         recipientRequired: "Recipient required.",
-        confirmReset: "Reset?"
+        confirmReset: "Reset?",
+        invalidDirection: "Choose two different assets.",
+        balanceLimit: "Destination balance limit exceeded."
       };
       return (messages[key] || key).replace(/\{(\w+)\}/g, (_, name) => String(vars[name] ?? ""));
     } }
@@ -119,4 +124,39 @@ test("renders user-provided recipient text as text, not HTML", () => {
 
   assert.equal(elements.historyList.children[0].children[0].textContent, "GG Pay → " + payload);
   assert.equal(elements.historyList.children[0].children[0].innerHTML, "");
+});
+
+test("moves demo balance between GG Main and GG Pay without creating value", () => {
+  const { elements, store } = createWallet();
+  elements.displayName.value = "Ucha";
+  elements.profileForm.fire("submit");
+
+  elements.moveFrom.value = "main";
+  elements.moveTo.value = "pay";
+  elements.moveAmount.value = "25.50";
+  elements.internalTransferForm.fire("submit");
+
+  assert.equal(elements.mainBalance.textContent, "724.5");
+  assert.equal(elements.payBalance.textContent, "525.5");
+  assert.equal(elements.totalBalance.textContent, "1,250");
+  assert.equal(elements.historyList.children.length, 1);
+  assert.equal(elements.historyList.children[0].children[0].textContent, "GG Main → GG Pay");
+  assert.equal(elements.historyList.children[0].children[1].textContent, "+25.5");
+  assert.match(store.get("ggcoin_demo_v1"), /"main":724.5/);
+  assert.match(store.get("ggcoin_demo_v1"), /"pay":525.5/);
+});
+
+test("rejects an internal transfer to the same demo asset", () => {
+  const { elements } = createWallet();
+  elements.displayName.value = "Ucha";
+  elements.profileForm.fire("submit");
+
+  elements.moveFrom.value = "main";
+  elements.moveTo.value = "main";
+  elements.moveAmount.value = "10";
+  elements.internalTransferForm.fire("submit");
+
+  assert.equal(elements.mainBalance.textContent, "750");
+  assert.equal(elements.payBalance.textContent, "500");
+  assert.equal(elements.internalTransferMessage.textContent, "Choose two different assets.");
 });
