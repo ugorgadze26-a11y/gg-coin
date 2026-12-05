@@ -1,71 +1,84 @@
-# GG Coin — Testnet Readiness Plan
+# GG Coin — Existing EVM Testnet Readiness Plan
 
-**Status:** planning only. No live chain or public testnet is deployed by this document.
+**Status:** planning only. No contract is deployed and no live chain integration is enabled.
 
 ## Goal
 
-Create a reproducible, public test network with valueless test assets so developers can exercise consensus, transactions, wallet integration, monitoring and recovery without exposing users to real financial risk.
+Build a reproducible, testnet-only proof of concept on an existing EVM network. The purpose is to validate contract behavior and wallet interaction with valueless test assets, not to launch a token or financial service.
 
-## Gate 0 — Approve the protocol specification
+## Current direction
 
-Required before chain implementation:
-- Owner decisions in [owner-decisions.md](owner-decisions.md).
-- Reviewed chain model and chain ID naming convention.
-- Account/address prefix and denomination conventions.
-- GG Main and GG Pay roles, supply and issuance rules for testnet.
-- Governance, validator eligibility, staking, rewards and slashing parameters.
-- Upgrade and emergency halt policy.
-- Legal review of the testnet communications and any public participation.
+- Use an existing public EVM-compatible network; do not build a new Layer 1.
+- Arbitrum Sepolia is the leading testnet candidate.
+- Base Sepolia remains a comparison candidate.
+- No production network has been finally selected.
+- GG Pay's actual issuer service and legal classification are unresolved.
+- A token may prove unnecessary; ordinary account entitlements or non-transferable credits must be compared first.
+- GG Main remains deferred.
 
-Do not copy placeholder tokenomics into a live genesis file.
+## Gate 0 — Product and legal approval
 
-## Gate 1 — Reproducible local development network
+Required before writing a token contract:
+- Define the actual good or service supplied by the issuer.
+- Explain why an on-chain transferable token is necessary instead of ordinary account access or credits.
+- Define the intended token rights, transferability and user journey in plain language.
+- Obtain a written Norwegian legal assessment of token classification, issuer obligations and the proposed activities.
+- Decide whether a token is needed at all.
 
-- Pin a mutually compatible Cosmos SDK and CometBFT release after reviewing their official compatibility and security advisories.
-- Keep dependencies pinned and use a reproducible build process.
-- Build a minimal application with only the reviewed modules required for the testnet.
-- Generate deterministic local genesis fixtures and test accounts.
-- Run multiple local validators and automated transaction/consensus tests.
-- Test restart, state recovery, upgrade, invalid transaction and validator outage scenarios.
-- Use test-only keys and valueless assets.
+**Stop condition:** if there is no real issuer service or the legal assessment is incomplete, do not implement or deploy a token contract. Continue only with the website and local demo.
 
-Acceptance: a clean checkout can build and run the local network using documented commands; tests pass from a clean environment; no production credentials or real funds are involved.
+## Gate 1 — Reproducible EVM development workspace
 
-## Gate 2 — Public testnet operations
+Only after Gate 0:
+- Choose Foundry or Hardhat after a clean-checkout reproducibility comparison.
+- Pin Solidity compiler, toolchain and dependency versions.
+- Use a maintained standard token implementation; do not write custom token primitives.
+- Add formatting, static analysis, unit tests and CI.
+- Add a threat model, dependency inventory and secret-scanning checks.
+- Ensure deployment scripts reject every chain ID except explicitly approved testnet IDs by default.
+- Use disposable test keys only; never store private keys or recovery phrases in the repository or CI logs.
 
-Before public access:
-- Publish chain ID, genesis file, binary checksums, source commit and software versions.
-- Publish validator setup and key-management guidance.
-- Operate separate RPC, REST and indexing endpoints; keep signing keys off public services.
-- Use a rate-limited faucet for valueless test assets only.
-- Configure uptime, consensus, peer, disk, memory and RPC monitoring.
-- Document backups, restore drills, incident contacts, upgrade windows and chain halt/restart procedures.
-- Publish a clear warning that testnet tokens have no monetary value and must not be sold.
+Acceptance: a clean checkout installs pinned dependencies, compiles and runs all tests with documented commands.
 
-Acceptance: multiple independently operated validators remain healthy through planned fault tests; new users can obtain test assets and complete transactions; operators can recover from documented failures.
+## Gate 2 — Network comparison and testnet deployment
 
-## Gate 3 — Testnet wallet integration
+Before deployment:
+- Verify current chain IDs, RPC endpoints and explorer URLs from each network's official documentation.
+- Compare Arbitrum Sepolia and Base Sepolia using the same contract and workload.
+- Check RPC redundancy, wallet support, transaction inclusion, fee behavior, sequencer/outage assumptions and explorer verification.
+- Use testnet faucets only for valueless test assets.
+- Publish the selected testnet, contract source, source commit and verified address only after tests pass.
+- Clearly label all test tokens as having no monetary value.
 
-- Connect only to an explicitly selected testnet.
-- Display chain ID and network name before signing.
-- Preview recipient, asset, amount and fee before approval.
-- Use reviewed wallet/key libraries; never transmit recovery phrases or private keys to a web server.
-- Test wrong-network, malformed transaction, replay, insufficient fee, RPC outage and rejected signature cases.
-- Make the testnet-only status visible in the wallet.
+Acceptance: the same test suite passes on the selected testnet and a second reviewer can reproduce deployment from a clean checkout.
 
-Acceptance: independent testers complete the documented test scenarios without real-value assets or custody.
+## Gate 3 — Contract and wallet behavior
+
+If a contract is approved:
+- Keep contract scope minimal and permissions explicit.
+- Test zero-address handling, unauthorized actions, supply bounds, decimals, transfer behavior and event emission.
+- Add invariant/fuzz tests for supply conservation and any token-gated access rule.
+- Use external wallet signing; never collect seed phrases or private keys.
+- Display network, contract, recipient, asset, amount and estimated fee before wallet approval.
+- Test rejected signatures, wrong network, insufficient gas, RPC outage and failed transactions.
+- Do not implement real deposits, withdrawals, swaps, bridges or fiat ramps.
+
+Acceptance: independent testers can reproduce the documented test scenarios without real-value assets or custody.
 
 ## Gate 4 — Independent review
 
-- Protocol and application security audit.
-- Wallet and signing-flow review.
-- Threat model and penetration testing.
-- Legal/regulatory review for each intended jurisdiction.
-- Operational readiness and incident-response exercise.
-- Written go/no-go decision from the project owner and responsible reviewers.
+Before any public testnet program or real-user trial:
+- Independent smart-contract review and remediation.
+- Front-end and wallet threat-model review.
+- Norwegian legal review of the actual business model and communications.
+- Privacy, AML/CFT, sanctions and consumer-protection analysis where applicable.
+- Incident response, monitoring and support readiness.
+- Written approval of the precise test scope.
 
-Passing a testnet is not permission to launch a mainnet or issue real-value assets.
+## Gate 5 — Separate production decision
 
-## Not included
+A mainnet deployment, public token offer, exchange listing, custody, payment processing or other real-value feature requires its own approved scope, legal assessment, security review and explicit owner go/no-go decision. Passing a testnet is not permission to launch.
 
-This plan does not create a token sale, exchange, stablecoin, reserve, redemption promise, custody service, real-money payment processor or mainnet. Those require separate approved specifications and specialist review.
+## Explicitly out of scope
+
+No custom L1, Cosmos SDK/CometBFT chain, stablecoin, fiat peg, reserve or redemption promise, yield, public token sale, exchange, custodial wallet, real-money payment processing or mainnet deployment is included in this plan.
