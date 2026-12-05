@@ -171,7 +171,7 @@
       return;
     }
 
-    if (!/^\\d+(?:\\.\\d{1,2})?$/.test(rawValue) || !Number.isFinite(rawAmount) || rawAmount <= 0 || amount <= 0) {
+    if (!/^\d+(?:\.\d{1,2})?$/.test(rawValue) || !Number.isFinite(rawAmount) || rawAmount <= 0 || amount <= 0) {
       transferMessageKey = "invalidAmount";
       render();
       return;
@@ -217,7 +217,7 @@
       render();
       return;
     }
-    if (!/^\\d+(?:\\.\\d{1,2})?$/.test(rawValue) || !Number.isFinite(amount) || amount <= 0) {
+    if (!/^\d+(?:\.\d{1,2})?$/.test(rawValue) || !Number.isFinite(amount) || amount <= 0) {
       internalTransferMessageKey = "invalidAmount";
       render();
       return;
